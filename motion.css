@@ -1,0 +1,8 @@
+/* Subtle overview motion: calm, intentional, and disabled for reduced-motion users. */
+.hero-card{animation:overviewFloat 6s ease-in-out infinite;transform-origin:50% 50%;will-change:transform}
+.hero-card:after{animation:overviewOrbit 12s linear infinite}
+.hero-card .initials{animation:overviewBreath 4s ease-in-out infinite}
+@keyframes overviewFloat{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+@keyframes overviewOrbit{to{transform:rotate(360deg)}}
+@keyframes overviewBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.hero-card,.hero-card:after,.hero-card .initials{animation:none}}
